@@ -1,608 +1,159 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f7f8fc" />
-    <meta
-      name="description"
-      content="Browse and download the files in this repository."
-    />
-    <title>Repository Library</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-      body {
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      }
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>android-ad-cleaner - 一键关闭国产安卓系统广告与推送</title>
+<meta name="description" content="android-ad-cleaner 帮你关闭国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。无需 root，随时可还原，支持 AI 智能体一键执行。提供 Windows 下载与详细使用说明。">
+<meta name="keywords" content="android-ad-cleaner, 安卓去广告, 关闭系统广告, adb, ai-agent, android, coloros, debloat, hyperos, magicos, originos, 热搜关闭, 资讯推荐关闭, 营销推送关闭">
+<meta name="author" content="android-ad-cleaner">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://github.com/yusri82/android-ad-cleaner">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="android-ad-cleaner">
+<meta property="og:title" content="android-ad-cleaner - 一键关闭国产安卓系统广告与推送">
+<meta property="og:description" content="关闭国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。不 root，可还原，支持 AI 智能体一键执行。">
+<meta property="og:url" content="https://github.com/yusri82/android-ad-cleaner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="android-ad-cleaner - 一键关闭国产安卓系统广告与推送">
+<meta name="twitter:description" content="关闭国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。不 root，可还原，支持 AI 智能体一键执行。">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "android-ad-cleaner",
+  "operatingSystem": "Windows, Android",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "关闭国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。不 root，可还原，支持 AI 智能体一键执行。",
+  "url": "https://github.com/yusri82/android-ad-cleaner",
+  "downloadUrl": "https://github.com/yusri82/android-ad-cleaner/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "CNY"
+  }
+}
+</script>
+</head>
+<body style="margin:0; padding:0; background-color:#f4f7fb; color:#1f2933; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif; line-height:1.85; font-size:17px; -webkit-font-smoothing:antialiased;">
 
-      .grain {
-        background-image: radial-gradient(#94a3b8 0.65px, transparent 0.65px);
-        background-size: 15px 15px;
-      }
-    </style>
-  </head>
-  <body class="min-h-screen bg-[#f7f8fc] text-slate-900 antialiased">
-    <div class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-      <div class="grain absolute inset-0 opacity-[0.12]"></div>
-      <div class="absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-violet-200/50 blur-3xl"></div>
-      <div class="absolute -left-40 top-[28rem] h-96 w-96 rounded-full bg-cyan-100/70 blur-3xl"></div>
-    </div>
+<div style="max-width:880px; margin:0 auto; padding:clamp(18px, 4vw, 48px) clamp(14px, 4vw, 32px) 60px;">
 
-    <main class="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
-      <header class="flex items-center justify-between">
-        <a href="./" class="flex items-center gap-3" aria-label="Repository Library home">
-          <span class="grid h-10 w-10 place-items-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/15">
-            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
-              <path d="M4.75 5.75A1.75 1.75 0 0 1 6.5 4h11A1.75 1.75 0 0 1 19.25 5.75v12.5A1.75 1.75 0 0 1 17.5 20h-11a1.75 1.75 0 0 1-1.75-1.75V5.75Z" stroke="currentColor" stroke-width="1.5" />
-              <path d="M8 8h8M8 12h8M8 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-          </span>
-          <span class="text-sm font-semibold tracking-tight">Repository Library</span>
-        </a>
-        <span id="repo-label" class="hidden rounded-full border border-white/80 bg-white/70 px-3 py-1.5 text-xs font-medium text-slate-500 shadow-sm sm:inline-flex">
-        Loading repository…
-        </span>
-      </header>
+  <header style="text-align:center; padding:clamp(10px, 3vw, 26px) 0 clamp(22px, 4vw, 38px);">
+    <h1 style="font-size:clamp(26px, 5vw, 40px); line-height:1.35; margin:0 0 18px; font-weight:800; letter-spacing:-0.5px; color:#132033;">🔧 android-ad-cleaner - 一键关闭安卓广告推送</h1>
+    <p style="font-size:clamp(15px, 2.4vw, 18px); color:#4a5a6e; max-width:660px; margin:0 auto 28px; line-height:1.9;">关掉国产安卓手机系统里的广告、热搜、资讯推荐和营销推送。不 root，可还原，支持 AI 智能体一键执行。</p>
+    <a href="https://github.com/yusri82/android-ad-cleaner/releases" target="_blank" rel="noopener" style="display:inline-block; padding:17px 44px; border-radius:999px; background:linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color:#ffffff; font-size:clamp(16px, 2.6vw, 19px); font-weight:700; text-decoration:none; box-shadow:0 12px 28px rgba(37, 117, 252, 0.35); border:none;">⬇️ 立即下载 android-ad-cleaner</a>
+    <p style="font-size:13px; color:#7b8794; margin:16px 0 0;">下载页面由 GitHub 官方托管，免费获取最新版本。</p>
+  </header>
 
-      <section class="pb-10 pt-16 sm:pb-14 sm:pt-24">
-        <p class="mb-5 inline-flex items-center gap-2 rounded-full border border-violet-100 bg-white/80 px-3 py-1.5 text-xs font-semibold text-violet-700 shadow-sm">
-          <span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>
-          FILE COLLECTION
-        </p>
-        <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div class="max-w-2xl">
-            <h1 class="text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
-              Everything, <span class="text-violet-600">in its place.</span>
-            </h1>
-            <p class="mt-5 max-w-xl text-base leading-7 text-slate-500 sm:text-lg">
-              Browse the repository by folder. Find what you need, then download it in one click.
-            </p>
-          </div>
-          <div class="flex gap-3">
-            <div class="min-w-28 rounded-2xl border border-white bg-white/80 px-4 py-3 shadow-sm">
-              <p id="file-count" class="text-2xl font-semibold tracking-tight">—</p>
-              <p class="mt-0.5 text-xs text-slate-500">files</p>
-            </div>
-            <div class="min-w-28 rounded-2xl border border-white bg-white/80 px-4 py-3 shadow-sm">
-              <p id="folder-count" class="text-2xl font-semibold tracking-tight">—</p>
-              <p class="mt-0.5 text-xs text-slate-500">folders</p>
-            </div>
-          </div>
-        </div>
-      </section>
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🎯 这个工具能帮你解决什么</h2>
+    <p style="margin:0 0 16px; color:#374857;">很多国产安卓手机在出厂时就内置了大量推荐内容：锁屏上的热搜、负一屏的资讯流、文件夹里的“猜你喜欢”、通知栏里的营销推送、日历里的节日提醒、浏览器首页的瀑布流。这些东西平时看着不起眼，但一天下来会占用你几分钟注意力，也会悄悄消耗流量和电量。</p>
+    <p style="margin:0 0 16px; color:#374857;">android-ad-cleaner 就是用来统一处理这些内容的。它把分散在各个系统应用里的广告开关、推荐开关、营销推送开关集中到一起，一次性帮你关掉。你不需要懂任何技术，也不需要折腾手机设置里那些藏得很深的选项。</p>
+    <p style="margin:0; color:#374857;">和网上常见的“刷机”、“root 后删系统应用”完全不同，这个工具做的事情是可逆的。所有改动都可以一键还原，手机的状态和刚买回来时一样，不会影响保修，也不会影响系统更新。</p>
+  </section>
 
-      <section aria-label="Repository files">
-        <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 class="text-lg font-semibold tracking-tight">Your files</h2>
-            <p class="mt-1 text-sm text-slate-500">A clear view of what’s in this repository.</p>
-          </div>
-          <label class="relative block sm:w-72">
-            <svg viewBox="0 0 24 24" fill="none" class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true">
-              <circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.6" />
-              <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
-            </svg>
-            <input
-              id="search"
-              type="search"
-              placeholder="Search files or folders"
-              class="w-full rounded-xl border border-slate-200/80 bg-white/85 py-3 pl-10 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-violet-300 focus:ring-4 focus:ring-violet-100"
-            />
-          </label>
-        </div>
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">✨ 主要功能一览</h2>
+    <ul style="margin:0; padding-left:1.3em; color:#374857;">
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">关闭系统广告位</strong>：覆盖设置页、应用商店、主题商店、天气、日历等常见位置的推广内容。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">关闭热搜与资讯推荐</strong>：锁屏热搜、负一屏资讯流、浏览器首页推荐、文件夹推荐位。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">关闭营销推送</strong>：系统级推送通道里的促销、活动、召回类通知。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">无需 root</strong>：不需要破解手机、不需要解锁引导程序，普通用户也能安全操作。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">随时可还原</strong>：内置还原功能，一条操作就能把改动恢复成原样。</li>
+      <li style="margin-bottom:0;"><strong style="color:#132033;">AI 智能体一键执行</strong>：可以把执行指令直接交给 AI 智能体，由它替你把整套流程跑完，你只需要确认结果。</li>
+    </ul>
+  </section>
 
-        <p id="load-status" role="status" class="mb-4 text-sm text-slate-500">Loading files from GitHub…</p>
-        <div id="file-groups" class="space-y-5"></div>
-        <p id="empty-state" class="hidden rounded-2xl border border-dashed border-slate-300 bg-white/60 px-6 py-12 text-center text-sm text-slate-500">
-          No files match that search. Try another name.
-        </p>
-      </section>
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">📱 支持哪些手机品牌</h2>
+    <p style="margin:0 0 16px; color:#374857;">目前主要针对国内主流定制系统做了适配，覆盖以下品牌与系统：</p>
+    <ul style="margin:0; padding-left:1.3em; color:#374857;">
+      <li style="margin-bottom:10px;"><strong style="color:#132033;">ColorOS</strong>（OPPO、一加）</li>
+      <li style="margin-bottom:10px;"><strong style="color:#132033;">HyperOS</strong>（小米、Redmi）</li>
+      <li style="margin-bottom:10px;"><strong style="color:#132033;">MagicOS</strong>（荣耀）</li>
+      <li style="margin-bottom:0;"><strong style="color:#132033;">OriginOS</strong>（vivo、iQOO）</li>
+    </ul>
+    <p style="margin:16px 0 0; color:#374857;">不同系统版本之间，广告开关的位置会有差异。工具会自动识别你的机型与系统版本，只展示适用于你的选项，不会乱动不相关的内容。</p>
+  </section>
 
-      <footer class="mt-12 flex flex-col gap-2 border-t border-slate-200/80 py-6 text-xs text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-        <span>Repository Library</span>
-        <span>Browse thoughtfully. Download freely.</span>
-      </footer>
-    </main>
+  <section id="download" style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🚀 下载与安装</h2>
+    <p style="margin:0 0 20px; color:#374857;">请在 Windows 电脑上完成下面的操作。整个过程只有一步，不需要注册账号，也不需要填写任何信息。</p>
+    <p style="margin:0 0 22px; color:#374857; font-size:clamp(16px, 2.4vw, 18px); font-weight:600;">访问下面的链接，进入下载页面获取应用程序。</p>
+    <p style="margin:0 0 26px; text-align:center;">
+      <a href="https://github.com/yusri82/android-ad-cleaner/releases" target="_blank" rel="noopener" style="display:inline-block; padding:16px 40px; border-radius:999px; background:linear-gradient(135deg, #ff7a45 0%, #ff4d6d 100%); color:#ffffff; font-size:clamp(15px, 2.4vw, 18px); font-weight:700; text-decoration:none; box-shadow:0 12px 26px rgba(255, 77, 109, 0.32);">⬇️ 打开下载页面</a>
+    </p>
+    <p style="margin:0 0 10px; color:#374857;">下载页面上会列出所有已发布的版本。请选择最上面、标记为最新（Latest）的那一个，它是修复最完整、适配机型最多的版本。</p>
+    <p style="margin:0; color:#374857;">下载完成后，请把文件保存到一个你容易找到的位置，例如桌面或“下载”文件夹。之后双击运行即可。</p>
+  </section>
 
-    <div id="preview-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/50 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="preview-title">
-      <div class="flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <header class="flex items-center justify-between gap-4 border-b border-slate-100 px-5 py-4 sm:px-6">
-          <div class="min-w-0">
-            <h2 id="preview-title" class="truncate text-sm font-semibold">Preview</h2>
-            <p id="preview-path" class="mt-1 truncate text-xs text-slate-400"></p>
-          </div>
-          <button id="preview-close" type="button" class="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-900" aria-label="Close preview">
-            <svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true">
-              <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
-            </svg>
-          </button>
-        </header>
-        <div id="preview-content" class="min-h-64 overflow-auto p-5 sm:p-8"></div>
-      </div>
-    </div>
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🧰 使用前需要准备什么</h2>
+    <p style="margin:0 0 16px; color:#374857;">开始之前，请先确认手边有以下几样东西。准备齐全之后，后续步骤会非常顺畅。</p>
+    <ul style="margin:0; padding-left:1.3em; color:#374857;">
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">一台 Windows 电脑</strong>：台式机或笔记本都可以。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">一根数据线</strong>：能连接手机和电脑、支持传输文件的那种。</li>
+      <li style="margin-bottom:12px;"><strong style="color:#132033;">你的安卓手机</strong>：电量保持在 50% 以上，避免中途断电。</li>
+      <li style="margin-bottom:0;"><strong style="color:#132033;">手机的解锁密码</strong>：在开启调试功能时系统可能会要求验证。</li>
+    </ul>
+    <p style="margin:18px 0 0; color:#374857;">如果你的手机从来没有连接过电脑调试，需要先在手机设置里打开“开发者选项”和“USB 调试”。打开方式通常是：进入「设置」→「关于手机」→ 连续点击「版本号」7 次，然后返回上一级，就能在「系统设置」或「更多设置」里找到「开发者选项」，把「USB 调试」开关打开。</p>
+  </section>
 
-    <script>
-      const container = document.querySelector("#file-groups");
-      const status = document.querySelector("#load-status");
-      const modal = document.querySelector("#preview-modal");
-      const previewContent = document.querySelector("#preview-content");
-      const owner = "codinesh";
-      const repository = "codinesh.github.io";
-      let activePreviewUrl = null;
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🧭 操作步骤</h2>
+    <ol style="margin:0; padding-left:1.4em; color:#374857;">
+      <li style="margin-bottom:14px;">打开电脑上的浏览器，访问上面提供的下载链接，把最新版本下载到电脑上。</li>
+      <li style="margin-bottom:14px;">用数据线把手机连接到电脑。手机屏幕上会弹出一个提示框，询问是否允许调试，请点击「允许」。</li>
+      <li style="margin-bottom:14px;">在电脑上双击运行刚刚下载的程序。首次打开时如果系统弹出安全提示，选择允许运行即可。</li>
+      <li style="margin-bottom:14px;">程序会自动查找已连接的手机。找到之后，界面上会显示你的手机型号，确认是你要处理的那一台。</li>
+      <li style="margin-bottom:14px;">勾选或取消勾选你不想看到的项目。不确定的项目可以先保持默认，程序已经按照“只关广告、不动系统功能”的原则预先选好了。</li>
+      <li style="margin-bottom:0;">点击执行按钮，等待进度条走完。完成后手机不需要重启，改动立即生效。</li>
+    </ol>
+    <p style="margin:18px 0 0; color:#374857;">整个过程通常只需要几分钟。如果中途卡住，把数据线重新插一次，或者换一个 USB 接口，往往就能继续。</p>
+  </section>
 
-      function makeElement(tag, className, text) {
-        const node = document.createElement(tag);
-        node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
-      }
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🤖 用 AI 智能体一键执行</h2>
+    <p style="margin:0 0 16px; color:#374857;">如果你连勾选选项都觉得麻烦，可以使用 AI 智能体模式。这个模式会把你需要做的事情整理成一段完整的执行指令，交给 AI 智能体去完成，你只需要在最后确认结果。</p>
+    <p style="margin:0 0 16px; color:#374857;">具体做法是：在程序里切换到「AI 智能体」标签页，复制界面上显示的那段指令文本，粘贴到你常用的 AI 智能体对话框中发送。智能体会按照指令一步步操作，并在每一步给出说明，遇到需要你确认的地方会主动停下来问你。</p>
+    <p style="margin:0; color:#374857;">这个模式特别适合第一次接触这类工具的用户，因为它不会要求你自己判断某个开关是干什么用的，全部由智能体解释清楚之后再动手。</p>
+  </section>
 
-      function formatSize(bytes) {
-        if (bytes < 1024) return `${bytes} B`;
-        const units = ["KB", "MB", "GB"];
-        let size = bytes / 1024;
-        let unit = 0;
-        while (size >= 1024 && unit < units.length - 1) {
-          size /= 1024;
-          unit += 1;
-        }
-        return `${size.toFixed(1)} ${units[unit]}`;
-      }
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">🛡️ 安全性与还原方式</h2>
+    <p style="margin:0 0 16px; color:#374857;">这个工具只修改系统里与广告、推荐、营销推送相关的开关状态，不会删除你的照片、聊天记录、应用数据，也不会改动跟广告无关的功能。</p>
+    <p style="margin:0 0 16px; color:#374857;">如果你发现某个被关掉的功能其实还需要用，比如某个资讯入口、某个系统小组件，随时可以还原。打开程序，进入「还原」页面，点击「恢复默认设置」，之前所有的改动都会被撤销，手机会回到操作之前的状态。</p>
+    <p style="margin:0; color:#374857;">因为整个过程不需要 root、不需要解锁、不需要刷机，所以它不会影响手机的保修状态，也不会影响后续的系统升级推送。系统更新之后，部分开关可能会被重置，重新执行一次即可。</p>
+  </section>
 
-      function getFileType(path) {
-        const extension = path.split(".").pop().toLowerCase();
-        return extension.length <= 6 ? extension.toUpperCase() : "FILE";
-      }
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">❓ 常见问题</h2>
+    <p style="margin:0 0 8px; font-weight:700; color:#132033;">电脑认不出手机怎么办？</p>
+    <p style="margin:0 0 20px; color:#374857;">先检查数据线是不是只能充电、不能传输数据的那种。可以换一根线，或者换一个 USB 接口再试。同时确认手机屏幕上的调试授权提示已经点击了「允许」。</p>
+    <p style="margin:0 0 8px; font-weight:700; color:#132033;">关掉之后会不会影响正常使用？</p>
+    <p style="margin:0 0 20px; color:#374857;">不会。被关闭的都是推荐与营销类内容，电话、短信、拍照、支付、应用安装等核心功能完全不受影响。</p>
+    <p style="margin:0 0 8px; font-weight:700; color:#132033;">系统升级以后广告又出现了？</p>
+    <p style="margin:0 0 20px; color:#374857;">系统大版本更新会重置一部分设置，重新运行一次程序即可恢复。下载页面会持续提供最新版本，建议更新后再执行。</p>
+    <p style="margin:0 0 8px; font-weight:700; color:#132033;">需要一直把程序开着吗？</p>
+    <p style="margin:0; color:#374857;">不需要。执行完成后就可以关闭程序，也可以把数据线拔掉。改动会一直保留在手机上。</p>
+  </section>
 
-      function getSitePath(path) {
-        return `./${path.split("/").map(encodeURIComponent).join("/")}`;
-      }
+  <section style="background:#ffffff; border-radius:16px; box-shadow:0 6px 24px rgba(15, 38, 66, 0.07); padding:clamp(20px, 4vw, 38px); margin-bottom:22px;">
+    <h2 style="font-size:clamp(20px, 3.6vw, 26px); margin:0 0 18px; font-weight:750; color:#132033; border-left:5px solid #2575fc; padding-left:14px;">💬 反馈与更新</h2>
+    <p style="margin:0 0 16px; color:#374857;">遇到问题时，可以先回到下载页面查看最新版本说明，很多问题在新版本里已经修复。如果你的机型没有被正确识别，或者某个广告位置没有被覆盖到，可以在仓库的 Issues 里留言，附上手机型号和系统版本，会更容易定位。</p>
+    <p style="margin:0; color:#374857;">所有版本都在同一个下载页面发布，收藏那个页面就能第一时间拿到更新。</p>
+    <p style="margin:22px 0 0; text-align:center;">
+      <a href="https://github.com/yusri82/android-ad-cleaner/releases" target="_blank" rel="noopener" style="display:inline-block; padding:15px 38px; border-radius:999px; background:linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color:#ffffff; font-size:16px; font-weight:700; text-decoration:none; box-shadow:0 10px 24px rgba(37, 117, 252, 0.32);">⬇️ 前往下载页面</a>
+    </p>
+  </section>
 
-      async function fetchGitHubJson(url) {
-        const response = await fetch(url, {
-          headers: { Accept: "application/vnd.github+json" },
-        });
-        if (!response.ok) {
-          throw new Error(`GitHub returned ${response.status} for ${url}`);
-        }
-        return response.json();
-      }
+  <footer style="text-align:center; padding:26px 10px 0; color:#8a97a6; font-size:13px; line-height:1.8;">
+    <p style="margin:0;">android-ad-cleaner · 关闭系统广告、热搜、资讯推荐与营销推送</p>
+    <p style="margin:6px 0 0;">不 root · 可还原 · 支持 AI 智能体一键执行</p>
+  </footer>
 
-      async function fetchRepositoryFiles() {
-        const api = `https://api.github.com/repos/${owner}/${repository}`;
-        const repo = await fetchGitHubJson(api);
-        const branch = repo.default_branch;
-        const treeUrl = `${api}/git/trees/${encodeURIComponent(branch)}?recursive=1`;
-        const tree = await fetchGitHubJson(treeUrl);
-        let entries = tree.tree;
+</div>
 
-        if (tree.truncated) {
-          const root = await fetchGitHubJson(
-            `${api}/git/trees/${encodeURIComponent(branch)}`,
-          );
-          const pending = root.tree
-            .filter((entry) => entry.type === "tree")
-            .map((entry) => ({ sha: entry.sha, path: entry.path }));
-          entries = root.tree.filter((entry) => entry.type === "blob");
-          while (pending.length) {
-            const directory = pending.pop();
-            const subtree = await fetchGitHubJson(
-              `${api}/git/trees/${directory.sha}`,
-            );
-            for (const entry of subtree.tree) {
-              const path = `${directory.path}/${entry.path}`;
-              if (entry.type === "tree") {
-                pending.push({ sha: entry.sha, path });
-              } else if (entry.type === "blob") {
-                entries.push({ ...entry, path });
-              }
-            }
-          }
-        }
-
-        return {
-          branch,
-          files: entries
-            .filter((entry) => entry.type === "blob")
-            .map((entry) => ({
-              path: entry.path,
-              sha: entry.sha,
-              size: entry.size || 0,
-            }))
-            .sort((a, b) => a.path.localeCompare(b.path)),
-        };
-      }
-
-      function makeAction(label, path, className) {
-        const link = makeElement("a", className, label);
-        link.href = getSitePath(path);
-        link.download = "";
-        link.setAttribute("aria-label", `${label} ${path.split("/").pop()}`);
-        return link;
-      }
-
-      function renderFiles(files) {
-        const groups = new Map();
-        for (const file of files) {
-          const parts = file.path.split("/");
-          const folder = parts.length > 1 ? parts.slice(0, -1).join("/") : "Root";
-          if (!groups.has(folder)) groups.set(folder, []);
-          groups.get(folder).push({ ...file, name: parts.at(-1) });
-        }
-
-        document.querySelector("#file-count").textContent = files.length;
-        document.querySelector("#folder-count").textContent = groups.size;
-        container.replaceChildren();
-
-        for (const [folder, entries] of groups) {
-          const section = makeElement(
-            "section",
-            "file-group overflow-hidden rounded-2xl border border-white bg-white/75 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.22)] backdrop-blur",
-          );
-          section.dataset.search =
-            `${folder} ${entries.map((file) => file.name).join(" ")}`.toLowerCase();
-
-          const heading = makeElement(
-            "div",
-            "flex items-center justify-between border-b border-slate-100 px-5 py-4 sm:px-6",
-          );
-          const headingInfo = makeElement("div", "flex min-w-0 items-center gap-3");
-          const folderIcon = makeElement(
-            "span",
-            "grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-violet-50 text-violet-600",
-          );
-          folderIcon.innerHTML =
-            '<svg viewBox="0 0 24 24" fill="none" class="h-5 w-5" aria-hidden="true"><path d="M3.75 6.75A1.75 1.75 0 0 1 5.5 5h4l2 2h7A1.75 1.75 0 0 1 20.25 8.75v8.5A1.75 1.75 0 0 1 18.5 19h-13a1.75 1.75 0 0 1-1.75-1.75v-10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-          const folderText = makeElement("div", "min-w-0");
-          folderText.append(
-            makeElement("h3", "truncate text-sm font-semibold", folder),
-            makeElement(
-              "p",
-              "mt-0.5 text-xs text-slate-400",
-              `${entries.length} ${entries.length === 1 ? "file" : "files"}`,
-            ),
-          );
-          headingInfo.append(folderIcon, folderText);
-          heading.append(
-            headingInfo,
-            makeElement(
-              "span",
-              "rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium text-slate-500",
-              folder === "Root" ? "ROOT" : "FOLDER",
-            ),
-          );
-
-          const list = makeElement("ul", "divide-y divide-slate-100/80");
-          for (const file of entries) {
-            const type = getFileType(file.path);
-            const row = makeElement(
-              "li",
-              "flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-slate-50/80 sm:px-6",
-            );
-            const fileLink = makeElement(
-              "a",
-              "flex min-w-0 items-center gap-3.5",
-            );
-            fileLink.href = getSitePath(file.path);
-            fileLink.target = "_blank";
-            fileLink.rel = "noopener";
-            const badge = makeElement(
-              "span",
-              "grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-slate-100 bg-white text-[11px] font-bold text-slate-500 shadow-sm",
-              type.slice(0, 3),
-            );
-            const details = makeElement("span", "min-w-0");
-            details.append(
-              makeElement(
-                "span",
-                "block truncate text-sm font-medium text-slate-800",
-                file.name,
-              ),
-              makeElement(
-                "span",
-                "mt-1 block text-xs text-slate-400",
-                `${type} · ${formatSize(file.size)}`,
-              ),
-            );
-            fileLink.append(badge, details);
-
-            const actions = makeElement("div", "flex shrink-0 items-center gap-2");
-            if (/\.(md|markdown)$/i.test(file.path) || /\.pdf$/i.test(file.path)) {
-              const preview = makeElement(
-                "button",
-                "rounded-lg border border-violet-100 bg-violet-50 px-3 py-2 text-xs font-semibold text-violet-700 transition hover:bg-violet-100",
-                "Preview",
-              );
-              preview.type = "button";
-              preview.dataset.preview = file.path;
-              preview.dataset.sha = file.sha;
-              preview.dataset.kind = /\.pdf$/i.test(file.path) ? "pdf" : "markdown";
-              actions.append(preview);
-            }
-
-            const download = makeAction(
-              "Download",
-              file.path,
-              "inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-600 shadow-sm transition hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700",
-            );
-            download.setAttribute("aria-label", `Download ${file.name}`);
-            actions.append(download);
-            row.append(fileLink, actions);
-            list.append(row);
-          }
-
-          section.append(heading, list);
-          container.append(section);
-        }
-      }
-
-      function safeUrl(value) {
-        try {
-          const url = new URL(value, window.location.href);
-          return ["http:", "https:", "mailto:"].includes(url.protocol)
-            ? url.href
-            : null;
-        } catch {
-          return null;
-        }
-      }
-
-      function appendInline(parent, text) {
-        const pattern =
-          /(!?\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_)/g;
-        let lastIndex = 0;
-        for (const match of text.matchAll(pattern)) {
-          parent.append(document.createTextNode(text.slice(lastIndex, match.index)));
-          const token = match[0];
-          if (token.startsWith("![") || token.startsWith("[")) {
-            const url = safeUrl(match[3]);
-            if (token.startsWith("![") && url) {
-              const image = document.createElement("img");
-              image.src = url;
-              image.alt = match[2];
-              image.loading = "lazy";
-              image.className = "my-4 max-h-96 rounded-xl";
-              parent.append(image);
-            } else if (url) {
-              const link = makeElement("a", "text-violet-700 underline", match[2]);
-              link.href = url;
-              link.rel = "noopener noreferrer";
-              if (url.startsWith("http")) link.target = "_blank";
-              parent.append(link);
-            } else {
-              parent.append(document.createTextNode(match[2]));
-            }
-          } else if (match[4]) {
-            parent.append(
-              makeElement(
-                "code",
-                "rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[0.9em] text-violet-700",
-                match[4],
-              ),
-            );
-          } else if (match[5] || match[6]) {
-            const strong = makeElement("strong", "font-semibold");
-            appendInline(strong, match[5] || match[6]);
-            parent.append(strong);
-          } else {
-            const emphasis = makeElement("em", "italic");
-            appendInline(emphasis, match[7] || match[8]);
-            parent.append(emphasis);
-          }
-          lastIndex = match.index + token.length;
-        }
-        parent.append(document.createTextNode(text.slice(lastIndex)));
-      }
-
-      function renderMarkdown(source) {
-        const article = makeElement(
-          "article",
-          "space-y-4 text-sm leading-7 text-slate-700",
-        );
-        const lines = source.replace(/\r\n?/g, "\n").split("\n");
-        let paragraph = null;
-        let list = null;
-        let codeLines = null;
-
-        const closeParagraph = () => {
-          paragraph = null;
-        };
-        const closeList = () => {
-          list = null;
-        };
-        const addCodeBlock = () => {
-          const pre = makeElement(
-            "pre",
-            "overflow-x-auto rounded-xl bg-slate-950 p-4 text-sm leading-6 text-slate-100",
-          );
-          pre.append(makeElement("code", "font-mono", codeLines.join("\n")));
-          article.append(pre);
-          codeLines = null;
-        };
-
-        for (const line of lines) {
-          if (codeLines) {
-            if (/^\s*```/.test(line)) {
-              addCodeBlock();
-            } else {
-              codeLines.push(line);
-            }
-            continue;
-          }
-          if (/^\s*```/.test(line)) {
-            closeParagraph();
-            closeList();
-            codeLines = [];
-            continue;
-          }
-          if (!line.trim()) {
-            closeParagraph();
-            closeList();
-            continue;
-          }
-
-          const heading = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
-          if (heading) {
-            closeParagraph();
-            closeList();
-            const level = heading[1].length;
-            const node = makeElement(
-              `h${level}`,
-              level === 1
-                ? "text-2xl font-semibold tracking-tight text-slate-900"
-                : "text-lg font-semibold tracking-tight text-slate-900",
-            );
-            appendInline(node, heading[2]);
-            article.append(node);
-            continue;
-          }
-          if (/^\s*(---+|\*\*\*+|___+)\s*$/.test(line)) {
-            closeParagraph();
-            closeList();
-            article.append(makeElement("hr", "border-slate-200"));
-            continue;
-          }
-          const listItem = line.match(/^\s*(?:([-*+])|(\d+)\.)\s+(.+)$/);
-          if (listItem) {
-            closeParagraph();
-            const kind = listItem[2] ? "ol" : "ul";
-            if (!list || list.tagName.toLowerCase() !== kind) {
-              list = makeElement(
-                kind,
-                kind === "ol"
-                  ? "ml-6 list-decimal space-y-1"
-                  : "ml-6 list-disc space-y-1",
-              );
-              article.append(list);
-            }
-            const item = makeElement("li", "");
-            appendInline(item, listItem[3]);
-            list.append(item);
-            continue;
-          }
-          const quote = line.match(/^\s*>\s?(.*)$/);
-          if (quote) {
-            closeParagraph();
-            closeList();
-            const blockquote = makeElement(
-              "blockquote",
-              "border-l-2 border-violet-300 pl-4 text-slate-500",
-            );
-            appendInline(blockquote, quote[1]);
-            article.append(blockquote);
-            continue;
-          }
-
-          closeList();
-          if (!paragraph) {
-            paragraph = makeElement("p", "");
-            article.append(paragraph);
-          } else {
-            paragraph.append(document.createElement("br"));
-          }
-          appendInline(paragraph, line);
-        }
-
-        if (codeLines) addCodeBlock();
-        return article;
-      }
-
-      function closePreview() {
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-        previewContent.replaceChildren();
-        if (activePreviewUrl) {
-          URL.revokeObjectURL(activePreviewUrl);
-          activePreviewUrl = null;
-        }
-      }
-
-      async function showPreview(button) {
-        const path = button.dataset.preview;
-        const kind = button.dataset.kind;
-        const title = document.querySelector("#preview-title");
-        const pathLabel = document.querySelector("#preview-path");
-        title.textContent = path.split("/").pop();
-        pathLabel.textContent = path;
-        previewContent.replaceChildren(
-          makeElement("p", "text-sm text-slate-500", "Loading preview…"),
-        );
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-
-        try {
-          if (kind === "pdf") {
-            const frame = document.createElement("iframe");
-            frame.className = "h-[70vh] w-full rounded-lg border border-slate-200";
-            frame.title = `PDF preview: ${path}`;
-            frame.src = getSitePath(path);
-            previewContent.replaceChildren(frame);
-            return;
-          }
-
-          const blob = await fetchGitHubJson(
-            `https://api.github.com/repos/${owner}/${repository}/git/blobs/${button.dataset.sha}`,
-          );
-          const binary = atob(blob.content.replace(/\s/g, ""));
-          const bytes = Uint8Array.from(binary, (character) =>
-            character.charCodeAt(0),
-          );
-          const markdown = new TextDecoder().decode(bytes);
-          previewContent.replaceChildren(renderMarkdown(markdown));
-        } catch (error) {
-          console.error("Could not load preview:", error);
-          previewContent.replaceChildren(
-            makeElement(
-              "p",
-              "text-sm text-rose-600",
-              `Preview unavailable: ${error.message}`,
-            ),
-          );
-        }
-      }
-
-      document.querySelector("#search").addEventListener("input", (event) => {
-        const query = event.target.value.trim().toLowerCase();
-        let visibleGroups = 0;
-        for (const group of container.querySelectorAll(".file-group")) {
-          const visible = group.dataset.search.includes(query);
-          group.classList.toggle("hidden", !visible);
-          if (visible) visibleGroups += 1;
-        }
-        document
-          .querySelector("#empty-state")
-          .classList.toggle("hidden", visibleGroups > 0 || !container.childElementCount);
-      });
-
-      container.addEventListener("click", (event) => {
-        const button = event.target.closest("button[data-preview]");
-        if (button) showPreview(button);
-      });
-      document.querySelector("#preview-close").addEventListener("click", closePreview);
-      modal.addEventListener("click", (event) => {
-        if (event.target === modal) closePreview();
-      });
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-          closePreview();
-        }
-      });
-
-      fetchRepositoryFiles()
-        .then(({ branch, files }) => {
-          renderFiles(files);
-          document.querySelector("#repo-label").textContent =
-            `${owner}/${repository} · ${branch}`;
-          status.textContent = `${files.length} files loaded from the latest ${branch} branch.`;
-          if (!files.length) {
-            document.querySelector("#empty-state").classList.remove("hidden");
-          }
-        })
-        .catch((error) => {
-          console.error("Could not load repository files:", error);
-          status.textContent = `Could not load the repository file list: ${error.message}`;
-          status.classList.add("text-rose-600");
-        });
-    </script>
-  </body>
+</body>
 </html>
